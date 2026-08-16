@@ -1,0 +1,340 @@
+PANDUAN INSTALASI KLISE PAYMENT BOOTH PADA PC WINDOWS BARU
+
+Panduan ini menjelaskan instalasi server pembayaran Node.js KLISE, browser pembayaran fullscreen, autostart Windows, dan trigger dari aplikasi booth pada PC Windows baru.
+
+
+1. PERANGKAT LUNAK YANG HARUS DIINSTAL
+
+Wajib:
+
+- Windows 10 atau Windows 11 64-bit.
+- Node.js LTS untuk Windows versi 22 atau lebih baru.
+  Unduh dari: https://nodejs.org/en/download
+- Aplikasi booth/photo session yang sudah dikonfigurasi untuk memanggil Bjir.bat.
+- Koneksi internet untuk Midtrans, instalasi npm, dan aset gambar KLISE.
+- Folder KLISE lengkap.
+
+Tidak diperlukan:
+
+- PHP atau CodeIgniter.
+- Chrome untuk proses pembayaran.
+- Server database.
+- Instalasi Electron secara terpisah.
+- Paket npm global.
+
+File photobooth-payment-browser.exe sudah merupakan browser Electron mandiri.
+
+
+2. SALIN FOLDER KLISE SECARA LENGKAP
+
+Salin seluruh folder Klise ke lokasi permanen pada PC baru. Folder boleh ditempatkan di drive C:, D:, atau drive lokal tetap lainnya. Spasi pada nama folder didukung.
+
+Susunan folder yang wajib dipertahankan:
+
+Klise\
+|-- BAT\
+|   |-- Bjir.bat
+|   |-- Install-Klise-Autostart.bat
+|   |-- Install-Klise-Autostart.vbs
+|   `-- Start-Klise-Server.vbs
+|-- Klise Browser unpacked\
+|   |-- photobooth-payment-browser.exe
+|   `-- resources\
+|       `-- app.asar
+`-- klise-midtrans-node\
+    |-- public\
+    |-- src\
+    |-- data\
+    |-- test\
+    |-- .env.example
+    |-- package.json
+    `-- package-lock.json
+
+Folder BAT, Klise Browser unpacked, dan klise-midtrans-node harus tetap sejajar dalam folder induk yang sama.
+
+Pindahkan seluruh folder Klise, jangan memindahkan folder internal secara terpisah.
+
+Jangan jalankan installer autostart sebelum folder berada di lokasi final. Jika folder dipindahkan setelah instalasi, jalankan kembali installer autostart.
+
+
+3. INSTAL DAN PERIKSA NODE.JS
+
+Unduh dan instal Node.js LTS dari:
+
+https://nodejs.org/en/download
+
+Node.js harus versi 22 atau lebih baru. Installer Node.js juga memasang npm.
+
+Buka Command Prompt dan jalankan:
+
+node --version
+npm --version
+
+Versi Node.js harus menunjukkan v22 atau lebih baru.
+
+
+4. KONFIGURASI FILE .ENV
+
+Masuk ke folder klise-midtrans-node. Salin .env.example menjadi file baru bernama .env.
+
+Gunakan susunan berikut dan ganti semua nilai contoh:
+
+PORT=8080
+
+MIDTRANS_SERVER_KEY=MASUKKAN_SERVER_KEY_MIDTRANS
+MIDTRANS_CLIENT_KEY=MASUKKAN_CLIENT_KEY_MIDTRANS
+MIDTRANS_IS_PRODUCTION=false
+
+PAYMENT_AMOUNT_IDR=1
+CUSTOMER_FIRST_NAME=EVA
+CUSTOMER_LAST_NAME=TEST
+CUSTOMER_EMAIL=email-anda@example.com
+CUSTOMER_PHONE=+6280000000000
+
+AUTO_OPEN_PAYMENT=true
+CLOSE_ON_POPUP_CLOSE=true
+
+Ketentuan penting:
+
+- Gunakan kredensial Sandbox dan MIDTRANS_IS_PRODUCTION=false untuk pengujian awal.
+- Untuk transaksi nyata, gunakan kredensial Production dan MIDTRANS_IS_PRODUCTION=true.
+- Kredensial Sandbox dan Production berbeda.
+- Panduan Production Midtrans:
+  https://docs.midtrans.com/docs/switching-to-production-mode
+- Jangan mengirim atau memublikasikan file .env. Server Key bersifat rahasia.
+- CUSTOMER_FIRST_NAME dan CUSTOMER_LAST_NAME menjadi awalan Order ID.
+- Contoh di atas menghasilkan EVA-TEST-001, EVA-TEST-002, dan seterusnya.
+- Jangan mengganti nama tersebut setelah transaksi Production mulai digunakan, kecuali memang ingin mengganti awalan Order ID.
+
+
+5. MIGRASI COUNTER ORDER ID - WAJIB
+
+Nomor urut terakhir tersimpan sebagai satu angka di:
+
+klise-midtrans-node\data\order-sequence.log
+
+Salin file tersebut dari PC booth lama ke PC baru.
+
+Jangan menghapusnya atau mengembalikannya ke 0. Midtrans mensyaratkan Order ID unik dan akan menolak Order ID yang pernah digunakan.
+
+Contoh:
+
+- Isi file adalah 49.
+- Order berikutnya menjadi EVA-TEST-050.
+
+Jika file lama tidak tersedia, periksa Order ID tertinggi pada Dashboard Midtrans. Masukkan nomor terakhirnya ke order-sequence.log sebelum server dijalankan.
+
+Jika beberapa PC menggunakan akun Midtrans yang sama, setiap PC harus memakai kombinasi nama depan/nama belakang yang berbeda atau counter terpusat. Dua PC dengan awalan dan counter lokal yang sama dapat membuat Order ID duplikat.
+
+Selalu hentikan server Node.js sebelum mengubah counter secara manual.
+
+
+6. KONFIGURASI MIDTRANS
+
+Lakukan pengaturan pada lingkungan Sandbox atau Production yang sesuai:
+
+1. Masuk ke Dashboard Midtrans.
+2. Buka Settings, lalu Access Keys.
+3. Ambil Client Key dan Server Key yang sesuai.
+4. Buka Settings, Snap Preference, lalu System Settings.
+5. Isi Finish URL, Unfinish URL, dan Error URL.
+6. Simpan pengaturan.
+
+Portal KLISE tidak mengganti redirect pembayaran melalui JavaScript. Redirect menggunakan pengaturan pada Dashboard Midtrans.
+
+Panduan resmi:
+
+https://docs.midtrans.com/docs/snap-snap-integration-guide
+https://docs.midtrans.com/docs/snap-preference-snap-checkout-settings
+
+Endpoint lokal berikut tidak dapat diakses server Midtrans melalui internet:
+
+http://localhost:8080/api/midtrans/notification
+
+Jika transaksi Production bergantung pada webhook, sediakan endpoint HTTPS publik secara terpisah. Jangan membuka server lokal booth langsung ke internet.
+
+
+7. INSTAL DEPENDENSI DAN UJI SERVER MANUAL
+
+Buka Command Prompt di folder klise-midtrans-node, lalu jalankan:
+
+npm install
+npm test
+npm start
+
+Hasil yang diharapkan:
+
+- npm test menyatakan semua pengujian lulus.
+- npm start menampilkan:
+  KLISE portal running at http://127.0.0.1:8080
+
+Periksa alamat berikut melalui browser:
+
+http://localhost:8080/api/config
+
+Pastikan:
+
+- configured bernilai true.
+- autoOpenPayment bernilai true.
+- URL Snap Production hanya digunakan saat akan melakukan transaksi nyata.
+
+Hentikan server manual dengan Ctrl+C sebelum memasang autostart. Hanya satu proses yang dapat memakai port 8080.
+
+
+8. PASANG AUTOSTART SERVER
+
+Klik dua kali file berikut:
+
+BAT\Install-Klise-Autostart.bat
+
+Installer akan:
+
+- Mendeteksi lokasi Node.js.
+- Menjalankan npm install --omit=dev hanya jika dependensi belum tersedia.
+- Membuat shortcut KLISE Node Server.lnk pada folder Startup pengguna Windows.
+- Menjalankan node src/server.js secara tersembunyi.
+- Tidak membuka browser pembayaran.
+- Tidak mengubah atau menjalankan Bjir.bat.
+
+Windows menjalankan shortcut setelah pengguna login.
+
+Dokumentasi Microsoft:
+
+https://support.microsoft.com/id-ID/Windows/Experience/Startup-Boot/configure-startup-applications-in-windows
+
+Untuk booth tanpa operator, aktifkan login otomatis Windows untuk akun booth. Server berjalan setelah akun tersebut login.
+
+
+9. KONFIGURASI TRIGGER APLIKASI BOOTH
+
+Pertahankan integrasi event yang sudah ada pada aplikasi booth.
+
+Atur aksi akhir sesi agar memanggil:
+
+<LOKASI-FOLDER-KLISE>\BAT\Bjir.bat
+
+dengan argumen:
+
+session_end
+
+Contoh:
+
+"D:\Photobooth\Klise\BAT\Bjir.bat" session_end
+
+Bjir.bat membuka custom browser di folder sebelahnya.
+
+Custom browser akan:
+
+- Membuka http://localhost:8080.
+- Menampilkan layar loading putih.
+- Mencoba kembali setiap 500 milidetik jika server belum siap.
+- Membuka pembayaran secara otomatis saat server siap.
+
+Jangan mengganti custom browser dengan Chrome.
+
+
+10. PENGUJIAN LENGKAP BOOTH
+
+Lakukan semua pengujian menggunakan Sandbox terlebih dahulu:
+
+1. Restart PC atau sign out lalu login kembali.
+2. Jangan menjalankan npm start manual.
+3. Buka http://localhost:8080/api/config dan pastikan server tersedia.
+4. Selesaikan satu photo session.
+5. Pastikan aplikasi booth memanggil Bjir.bat session_end.
+6. Pastikan custom browser terbuka fullscreen.
+7. Pastikan popup Midtrans terbuka otomatis.
+8. Pastikan layar tidak dapat disentuh atau diklik setelah Snap terbuka.
+9. Selesaikan pembayaran Sandbox.
+10. Pastikan redirect Midtrans menutup custom browser.
+11. Pastikan aplikasi booth melanjutkan siklus normal.
+12. Pastikan data\order-sequence.log hanya berisi nomor terbaru.
+13. Pastikan nomor bertambah pada order berikutnya.
+
+Setelah Sandbox berhasil:
+
+1. Ganti ke kredensial Production.
+2. Ubah MIDTRANS_IS_PRODUCTION=true.
+3. Periksa kembali redirect Production.
+4. Jalankan satu transaksi Production secara terkendali.
+
+
+11. PEMECAHAN MASALAH
+
+A. Server tidak tersedia
+
+Periksa port 8080:
+
+netstat -ano -p tcp | findstr :8080
+
+Jika tidak ada proses pada port tersebut, buka Command Prompt di klise-midtrans-node lalu jalankan npm start untuk melihat error.
+
+Penyebab umum:
+
+- Node.js belum terinstal atau versinya di bawah 22.
+- File .env tidak ada.
+- Susunan folder berubah.
+- Folder dipindahkan setelah autostart dipasang.
+- Port 8080 digunakan aplikasi lain.
+
+Jika folder dipindahkan, jalankan kembali Install-Klise-Autostart.bat.
+
+B. Custom browser menampilkan layar kosong atau hitam
+
+Browser terbaru menggunakan loading putih dan mencoba kembali setiap 500 milidetik.
+
+Jika cache lama masih tersimpan, tekan:
+
+Ctrl + Shift + Delete
+
+Tunggu sekitar 1,5 detik sampai cache dibersihkan dan halaman dimuat kembali.
+
+C. Order ID duplikat
+
+Midtrans dapat menolak transaksi karena transaction_details.order_id sudah digunakan.
+
+Hentikan server. Ubah data\order-sequence.log agar berisi nomor tertinggi yang sudah digunakan untuk awalan nama tersebut. Jalankan kembali server.
+
+Jangan menggunakan ulang Order ID Production.
+
+D. Pembayaran tidak dapat dibuka
+
+Periksa:
+
+- Kredensial Sandbox dipasangkan dengan MIDTRANS_IS_PRODUCTION=false.
+- Kredensial Production dipasangkan dengan MIDTRANS_IS_PRODUCTION=true.
+- PC memiliki akses internet.
+- Midtrans Snap aktif pada akun merchant.
+- Tanggal dan waktu Windows benar.
+
+
+12. MENGHAPUS AUTOSTART
+
+Tekan Win + R, lalu masukkan:
+
+shell:startup
+
+Hapus shortcut:
+
+KLISE Node Server.lnk
+
+Tindakan ini hanya menghapus autostart. Aplikasi, .env, counter, dan custom browser tidak ikut dihapus.
+
+
+13. CHECKLIST INSTALASI FINAL
+
+[ ] Windows 10/11 64-bit sudah terinstal dan diperbarui.
+[ ] Node.js versi 22 atau lebih baru sudah terinstal.
+[ ] Susunan folder KLISE dipertahankan.
+[ ] File .env berisi kredensial dan lingkungan yang benar.
+[ ] Kredensial Production disimpan secara rahasia.
+[ ] Counter dari PC lama sudah dimigrasikan.
+[ ] Finish, Unfinish, dan Error URL Midtrans sudah dikonfigurasi.
+[ ] npm test berhasil.
+[ ] Pengujian manual npm start berhasil.
+[ ] Server manual dihentikan sebelum memasang autostart.
+[ ] Install-Klise-Autostart.bat berhasil dijalankan.
+[ ] Login otomatis Windows aktif jika booth tanpa operator.
+[ ] Aplikasi booth memanggil Bjir.bat dengan argumen session_end.
+[ ] Pengujian end-to-end Sandbox berhasil.
+[ ] Satu transaksi Production terkendali berhasil.

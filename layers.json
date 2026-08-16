@@ -1,0 +1,169 @@
+[
+  {
+    "id": "layer:delivery",
+    "name": "HTTP and Command Delivery",
+    "description": "CodeIgniter controllers, route definitions, and web or CLI entry points that receive kiosk requests and start the application.",
+    "nodeIds": [
+      "file:KLISE V3/KLISE_V3.0/app/Config/Routes.php",
+      "file:KLISE V3/KLISE_V3.0/app/Config/Routing.php",
+      "file:KLISE V3/KLISE_V3.0/app/Controllers/BaseController.php",
+      "file:KLISE V3/KLISE_V3.0/app/Controllers/Home.php",
+      "file:KLISE V3/KLISE_V3.0/public/index.php",
+      "file:KLISE V3/KLISE_V3.0/spark"
+    ]
+  },
+  {
+    "id": "layer:presentation",
+    "name": "Kiosk Presentation",
+    "description": "Server-rendered kiosk, payment-result, and framework error views together with browser-facing presentation resources.",
+    "nodeIds": [
+      "document:KLISE V3/KLISE_V3.0/public/robots.txt",
+      "file:KLISE V3/KLISE_V3.0/app/Views/errors/cli/error_404.php",
+      "file:KLISE V3/KLISE_V3.0/app/Views/errors/cli/error_exception.php",
+      "file:KLISE V3/KLISE_V3.0/app/Views/errors/cli/production.php",
+      "file:KLISE V3/KLISE_V3.0/app/Views/errors/html/debug.css",
+      "file:KLISE V3/KLISE_V3.0/app/Views/errors/html/debug.js",
+      "file:KLISE V3/KLISE_V3.0/app/Views/errors/html/error_404.php",
+      "file:KLISE V3/KLISE_V3.0/app/Views/errors/html/error_exception.php",
+      "file:KLISE V3/KLISE_V3.0/app/Views/errors/html/production.php",
+      "file:KLISE V3/KLISE_V3.0/app/Views/home.php",
+      "file:KLISE V3/KLISE_V3.0/app/Views/payment/failed.php",
+      "file:KLISE V3/KLISE_V3.0/app/Views/payment/success.php",
+      "file:KLISE V3/KLISE_V3.0/app/Views/welcome_message.php",
+      "file:KLISE V3/KLISE_V3.0/app/index.html"
+    ]
+  },
+  {
+    "id": "layer:application",
+    "name": "Application and Payment Integration",
+    "description": "Shared application hooks, localization, extension points, and the Midtrans helper that support the photo-payment workflow.",
+    "nodeIds": [
+      "file:KLISE V3/KLISE_V3.0/app/Common.php",
+      "file:KLISE V3/KLISE_V3.0/app/Filters/.gitkeep",
+      "file:KLISE V3/KLISE_V3.0/app/Helpers/.gitkeep",
+      "file:KLISE V3/KLISE_V3.0/app/Helpers/MidtransHelper.php",
+      "file:KLISE V3/KLISE_V3.0/app/Language/.gitkeep",
+      "file:KLISE V3/KLISE_V3.0/app/Language/en/Validation.php",
+      "file:KLISE V3/KLISE_V3.0/app/Libraries/.gitkeep",
+      "file:KLISE V3/KLISE_V3.0/app/ThirdParty/.gitkeep"
+    ]
+  },
+  {
+    "id": "layer:data-runtime",
+    "name": "Data and Runtime State",
+    "description": "Database extension points and writable runtime locations used for counters, cache, logs, sessions, uploads, and persisted kiosk state.",
+    "nodeIds": [
+      "document:KLISE V3/KLISE_V3.0/public/order_counter.txt",
+      "document:KLISE V3/KLISE_V3.0/writable/order_counter.txt",
+      "file:KLISE V3/KLISE_V3.0/app/Database/Migrations/.gitkeep",
+      "file:KLISE V3/KLISE_V3.0/app/Database/Seeds/.gitkeep",
+      "file:KLISE V3/KLISE_V3.0/app/Models/.gitkeep",
+      "file:KLISE V3/KLISE_V3.0/writable/.htaccess",
+      "file:KLISE V3/KLISE_V3.0/writable/cache/index.html",
+      "file:KLISE V3/KLISE_V3.0/writable/debugbar/.gitkeep",
+      "file:KLISE V3/KLISE_V3.0/writable/logs/index.html",
+      "file:KLISE V3/KLISE_V3.0/writable/session/index.html",
+      "file:KLISE V3/KLISE_V3.0/writable/uploads/index.html"
+    ]
+  },
+  {
+    "id": "layer:config",
+    "name": "Configuration and Bootstrap",
+    "description": "CodeIgniter environment, security, service, dependency, workspace, and bootstrap settings that assemble the PHP application.",
+    "nodeIds": [
+      "config:KLISE V3/KLISE_V3.0/composer.json",
+      "config:.ua/config.json",
+      "file:.ua/.understandignore",
+      "file:KLISE V3/KLISE_V3.0.code-workspace",
+      "file:KLISE V3/KLISE_V3.0/app/.htaccess",
+      "file:KLISE V3/KLISE_V3.0/app/Config/App.php",
+      "file:KLISE V3/KLISE_V3.0/app/Config/Autoload.php",
+      "file:KLISE V3/KLISE_V3.0/app/Config/Boot/development.php",
+      "file:KLISE V3/KLISE_V3.0/app/Config/Boot/production.php",
+      "file:KLISE V3/KLISE_V3.0/app/Config/Boot/testing.php",
+      "file:KLISE V3/KLISE_V3.0/app/Config/CURLRequest.php",
+      "file:KLISE V3/KLISE_V3.0/app/Config/Cache.php",
+      "file:KLISE V3/KLISE_V3.0/app/Config/Constants.php",
+      "file:KLISE V3/KLISE_V3.0/app/Config/ContentSecurityPolicy.php",
+      "file:KLISE V3/KLISE_V3.0/app/Config/Cookie.php",
+      "file:KLISE V3/KLISE_V3.0/app/Config/Database.php",
+      "file:KLISE V3/KLISE_V3.0/app/Config/DocTypes.php",
+      "file:KLISE V3/KLISE_V3.0/app/Config/Email.php",
+      "file:KLISE V3/KLISE_V3.0/app/Config/Encryption.php",
+      "file:KLISE V3/KLISE_V3.0/app/Config/Events.php",
+      "file:KLISE V3/KLISE_V3.0/app/Config/Exceptions.php",
+      "file:KLISE V3/KLISE_V3.0/app/Config/Feature.php",
+      "file:KLISE V3/KLISE_V3.0/app/Config/Filters.php",
+      "file:KLISE V3/KLISE_V3.0/app/Config/ForeignCharacters.php",
+      "file:KLISE V3/KLISE_V3.0/app/Config/Format.php",
+      "file:KLISE V3/KLISE_V3.0/app/Config/Generators.php",
+      "file:KLISE V3/KLISE_V3.0/app/Config/Honeypot.php",
+      "file:KLISE V3/KLISE_V3.0/app/Config/Images.php",
+      "file:KLISE V3/KLISE_V3.0/app/Config/Kint.php",
+      "file:KLISE V3/KLISE_V3.0/app/Config/Logger.php",
+      "file:KLISE V3/KLISE_V3.0/app/Config/Migrations.php",
+      "file:KLISE V3/KLISE_V3.0/app/Config/Mimes.php",
+      "file:KLISE V3/KLISE_V3.0/app/Config/Modules.php",
+      "file:KLISE V3/KLISE_V3.0/app/Config/Pager.php",
+      "file:KLISE V3/KLISE_V3.0/app/Config/Paths.php",
+      "file:KLISE V3/KLISE_V3.0/app/Config/Publisher.php",
+      "file:KLISE V3/KLISE_V3.0/app/Config/Security.php",
+      "file:KLISE V3/KLISE_V3.0/app/Config/Services.php",
+      "file:KLISE V3/KLISE_V3.0/app/Config/Session.php",
+      "file:KLISE V3/KLISE_V3.0/app/Config/Toolbar.php",
+      "file:KLISE V3/KLISE_V3.0/app/Config/UserAgents.php",
+      "file:KLISE V3/KLISE_V3.0/app/Config/Validation.php",
+      "file:KLISE V3/KLISE_V3.0/app/Config/View.php",
+      "file:KLISE V3/KLISE_V3.0/builds",
+      "file:KLISE V3/KLISE_V3.0/preload.php",
+      "file:KLISE V3/KLISE_V3.0/public/.htaccess"
+    ]
+  },
+  {
+    "id": "layer:test",
+    "name": "Tests and Fixtures",
+    "description": "PHPUnit configuration, framework sample tests, database fixtures, support utilities, and the error-page test harness.",
+    "nodeIds": [
+      "document:KLISE V3/KLISE_V3.0/tests/README.md",
+      "file:KLISE V3/KLISE_V3.0/test_error_pages.html",
+      "file:KLISE V3/KLISE_V3.0/phpunit.xml.dist",
+      "file:KLISE V3/KLISE_V3.0/tests/_support/Database/Migrations/2020-02-22-222222_example_migration.php",
+      "file:KLISE V3/KLISE_V3.0/tests/_support/Database/Seeds/ExampleSeeder.php",
+      "file:KLISE V3/KLISE_V3.0/tests/_support/Libraries/ConfigReader.php",
+      "file:KLISE V3/KLISE_V3.0/tests/_support/Models/ExampleModel.php",
+      "file:KLISE V3/KLISE_V3.0/tests/database/ExampleDatabaseTest.php",
+      "file:KLISE V3/KLISE_V3.0/tests/session/ExampleSessionTest.php",
+      "file:KLISE V3/KLISE_V3.0/tests/unit/HealthTest.php"
+    ]
+  },
+  {
+    "id": "layer:infrastructure",
+    "name": "Windows Installation and Printer Infrastructure",
+    "description": "Windows installer materials and the bundled DNP DS-RX1 driver package required to deploy the kiosk and its photo printer.",
+    "nodeIds": [
+      "document:KLISE V3/driver/DS-RX1_Driver_for_Windows_11_5.31.23/DS-RX1_Driver_for_Windows_11_5.31.23/READ_ME_RX1 Printer Driver for Windows 11.txt",
+      "document:KLISE V3/driver/DS-RX1_Driver_for_Windows_11_5.31.23/DS-RX1_Driver_for_Windows_11_5.31.23/RX1_Driver for Windows 11/ReadMe_Install.txt",
+      "document:KLISE V3/driver/RX1HS_v2.21_Win_Firmware Update/RX1HS_v2.21_Firmware Update/EN_RX1HS_FW2.21_READ_ME_FIRST.txt",
+      "document:KLISE V3/installer/install guide.txt",
+      "config:KLISE V3/driver/DS-RX1_Driver_for_Windows_11_5.31.23/DS-RX1_Driver_for_Windows_11_5.31.23/RX1_Driver for Windows 11/DriverPackage/DSRX1.ini",
+      "config:KLISE V3/driver/DS-RX1_Driver_for_Windows_11_5.31.23/DS-RX1_Driver_for_Windows_11_5.31.23/RX1_Driver for Windows 11/DriverPackage/dpinst.xml",
+      "config:KLISE V3/installer/desktop.ini",
+      "file:KLISE V3/driver/DS-RX1_Driver_for_Windows_11_5.31.23/DS-RX1_Driver_for_Windows_11_5.31.23/RX1_Driver for Windows 11/DriverInstall.CMD",
+      "file:KLISE V3/driver/DS-RX1_Driver_for_Windows_11_5.31.23/DS-RX1_Driver_for_Windows_11_5.31.23/RX1_Driver for Windows 11/DriverPackage/DSRX1.gpd",
+      "file:KLISE V3/driver/DS-RX1_Driver_for_Windows_11_5.31.23/DS-RX1_Driver_for_Windows_11_5.31.23/RX1_Driver for Windows 11/DriverPackage/DSRX1.inf",
+      "file:KLISE V3/driver/DS-RX1_Driver_for_Windows_11_5.31.23/DS-RX1_Driver_for_Windows_11_5.31.23/RX1_Driver for Windows 11/DriverPackage/RX1_v2.icc",
+      "file:KLISE V3/driver/DS-RX1_Driver_for_Windows_11_5.31.23/DS-RX1_Driver_for_Windows_11_5.31.23/RX1_Driver for Windows 11/DriverPackage/dsrx1.cat",
+      "file:KLISE V3/driver/DS-RX1_Driver_for_Windows_11_5.31.23/DS-RX1_Driver_for_Windows_11_5.31.23/RX1_Driver for Windows 11/DriverPackage/stdnames.gpd"
+    ]
+  },
+  {
+    "id": "layer:documentation",
+    "name": "Documentation",
+    "description": "Project, CodeIgniter, and Windows setup guides that explain installation, dependencies, operation, and troubleshooting.",
+    "nodeIds": [
+      "document:KLISE V3/KLISE_V3.0/KLISE_V3.0_WINDOWS_INSTALLATION.txt",
+      "document:KLISE V3/KLISE_V3.0/README.md",
+      "document:README.md"
+    ]
+  }
+]

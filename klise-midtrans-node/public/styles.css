@@ -1,0 +1,208 @@
+:root {
+  color-scheme: light;
+  --klise-blue: #0a3f8f;
+  --klise-blue-dark: #062c66;
+  --ink: #13213a;
+  --muted: #60708a;
+  --paper: #ffffff;
+  --focus: #ffb000;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  min-width: 320px;
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  overflow: hidden;
+  color: var(--ink);
+  background: var(--paper);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+button,
+img {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.portal {
+  display: grid;
+  grid-template-columns: minmax(180px, 1fr) minmax(220px, 320px) minmax(180px, 1fr);
+  align-items: center;
+  min-height: calc(100vh - 128px);
+  padding: 7vh 5vw 3vh;
+  gap: clamp(24px, 5vw, 84px);
+  pointer-events: none;
+  user-select: none;
+}
+
+.brand-mark {
+  display: flex;
+  align-items: center;
+}
+
+.brand-mark--left {
+  justify-content: flex-start;
+}
+
+.brand-mark--right {
+  justify-content: flex-end;
+}
+
+.brand-mark img {
+  display: block;
+  width: min(250px, 100%);
+  height: auto;
+  object-fit: contain;
+}
+
+.payment-control {
+  display: grid;
+  justify-items: center;
+  gap: 18px;
+  text-align: center;
+}
+
+.pay-button {
+  display: grid;
+  place-items: center;
+  width: min(210px, 46vw);
+  aspect-ratio: 1;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  transition: transform 160ms ease, opacity 160ms ease;
+}
+
+.pay-button:hover {
+  transform: scale(1.025);
+}
+
+.pay-button:active {
+  transform: scale(.97);
+}
+
+.pay-button:focus-visible {
+  outline: 5px solid var(--focus);
+  outline-offset: 8px;
+}
+
+.pay-button:disabled {
+  cursor: wait;
+  opacity: .55;
+}
+
+.pay-button img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  visibility: hidden;
+}
+
+.status {
+  min-height: 22px;
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.status[data-state="error"] {
+  color: #a1261c;
+  font-weight: 700;
+}
+
+.wave-footer {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 130px;
+  color: var(--klise-blue);
+  pointer-events: none;
+}
+
+.interaction-lock {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483647;
+  cursor: none;
+  touch-action: none;
+  user-select: none;
+}
+
+.interaction-lock[hidden] {
+  display: none;
+}
+
+.waves {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.parallax use {
+  fill: currentColor;
+  animation: move-forever 25s cubic-bezier(.55, .5, .45, .5) infinite;
+}
+
+.parallax use:nth-child(1) {
+  animation-delay: -2s;
+  animation-duration: 7s;
+}
+
+.parallax use:nth-child(2) {
+  animation-delay: -3s;
+  animation-duration: 10s;
+}
+
+.parallax use:nth-child(3) {
+  animation-delay: -4s;
+  animation-duration: 13s;
+}
+
+.parallax use:nth-child(4) {
+  animation-delay: -5s;
+  animation-duration: 20s;
+}
+
+@keyframes move-forever {
+  from { transform: translate3d(-90px, 0, 0); }
+  to { transform: translate3d(85px, 0, 0); }
+}
+
+@media (max-width: 760px) {
+  .portal {
+    grid-template-columns: 1fr 1.2fr 1fr;
+    min-height: calc(100vh - 72px);
+    padding: 4vh 4vw 2vh;
+    gap: 12px;
+  }
+
+  .wave-footer {
+    height: 72px;
+  }
+
+  .status {
+    font-size: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .parallax use,
+  .pay-button {
+    animation: none;
+    transition: none;
+  }
+}

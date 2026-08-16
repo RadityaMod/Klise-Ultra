@@ -1,0 +1,20 @@
+{
+  "name": "klise-midtrans-node",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Minimal KLISE kiosk portal for launching Midtrans Snap and closing the kiosk browser afterward.",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "node --watch src/server.js",
+    "start": "node src/server.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "dotenv": "^17.4.2",
+    "express": "^5.2.1",
+    "midtrans-client": "^1.4.3"
+  }
+}

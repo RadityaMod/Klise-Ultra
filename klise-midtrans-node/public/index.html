@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>KLISE</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <main class="portal" aria-labelledby="portal-status">
+      <div class="brand-mark brand-mark--left" aria-hidden="true">
+        <img src="https://raw.githubusercontent.com/KliseIT/baru/main/WhatsApp%20Image%202024-04-22%20at%2017.53%202.png" alt="">
+      </div>
+
+      <section class="payment-control">
+        <button id="pay-button" class="pay-button" type="button" tabindex="-1" aria-describedby="portal-status">
+          <img src="https://raw.githubusercontent.com/KliseIT/baru/main/Button%20klis.png" alt="Open payment">
+        </button>
+        <p id="portal-status" class="status" role="status">Preparing payment…</p>
+      </section>
+
+      <div class="brand-mark brand-mark--right" aria-hidden="true">
+        <img src="https://raw.githubusercontent.com/KliseIT/baru/main/IG%20Logo.png" alt="">
+      </div>
+    </main>
+
+    <footer class="wave-footer" aria-hidden="true">
+      <svg class="waves" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 24 150 28" preserveAspectRatio="none">
+        <defs>
+          <path id="gentle-wave" d="M-160 44c30 0 58-18 88-18s58 18 88 18 58-18 88-18 58 18 88 18v44h-352z"></path>
+        </defs>
+        <g class="parallax">
+          <use href="#gentle-wave" xlink:href="#gentle-wave" x="48" y="0" opacity=".7"></use>
+          <use href="#gentle-wave" xlink:href="#gentle-wave" x="48" y="3" opacity=".5"></use>
+          <use href="#gentle-wave" xlink:href="#gentle-wave" x="48" y="5" opacity=".3"></use>
+          <use href="#gentle-wave" xlink:href="#gentle-wave" x="48" y="7"></use>
+        </g>
+      </svg>
+    </footer>
+
+    <div id="interaction-lock" class="interaction-lock" hidden aria-hidden="true"></div>
+
+    <script type="module" src="/portal.js"></script>
+  </body>
+</html>

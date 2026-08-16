@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>KLISE — Payment complete</title>
+    <link rel="stylesheet" href="/styles.css">
+    <style>
+      .close-screen {
+        display: grid;
+        min-height: 100vh;
+        place-items: center;
+        padding: 32px;
+        text-align: center;
+      }
+
+      .close-message {
+        max-width: 520px;
+      }
+
+      .close-message h1 {
+        margin: 0 0 12px;
+        color: var(--klise-blue);
+        font-size: clamp(28px, 5vw, 54px);
+      }
+
+      .close-message p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 18px;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="close-screen">
+      <section class="close-message">
+        <h1 id="close-title">Payment complete</h1>
+        <p id="close-status">This window will close automatically.</p>
+      </section>
+    </main>
+    <script>
+      const result = new URLSearchParams(window.location.search).get('result');
+      const titles = {
+        success: 'Payment successful',
+        pending: 'Payment pending',
+        error: 'Payment unsuccessful',
+        closed: 'Payment closed'
+      };
+      document.querySelector('#close-title').textContent = titles[result] || 'Payment complete';
+
+      window.setTimeout(() => {
+        window.open('', '_self');
+        window.close();
+        window.setTimeout(() => {
+          document.querySelector('#close-status').textContent = 'You can close this window.';
+        }, 500);
+      }, 650);
+    </script>
+  </body>
+</html>
+
